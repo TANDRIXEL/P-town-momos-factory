@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ptown Momos Factory | Fresh momos in Ajmeera Colony</title>
+<meta name="description" content="Hand-folded momos, steamed, fried and tandoori. Order online from Ptown Momos Factory, Ajmeera Colony.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">Ptown <span>Momos</span> Factory</a>
+  <nav>
+    <a href="#menu">Menu</a><a href="#story">Our kitchen</a><a href="#visit">Visit</a>
+    <a class="btn btn-sm" href="#order">Order</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Hot momos,<br>folded fresh in Ajmeera Colony.</h1>
+      <p>Steamed, fried and tandoori momos made in small batches, with sauces we mix ourselves every morning.</p>
+      <div class="cta-row">
+        <a class="btn" href="#order">Order now</a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 300">
+        <g class="steam" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75">
+          <path d="M120 100c-14-20 14-30 0-52"/><path d="M160 90c-14-20 14-30 0-56"/><path d="M200 100c-14-20 14-30 0-52"/>
+        </g>
+        <ellipse cx="160" cy="250" rx="130" ry="26" fill="#7d0d16"/>
+        <path d="M36 220Q160 30 284 220Q160 262 36 220Z" fill="#FFF9F0" stroke="#F5B301" stroke-width="5" stroke-linejoin="round"/>
+        <g stroke="#F5B301" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M160 70Q160 150 160 236"/><path d="M160 76Q120 150 92 228"/><path d="M160 76Q200 150 228 228"/>
+          <path d="M150 88Q90 150 66 222"/><path d="M170 88Q230 150 254 222"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <h2>The menu</h2>
+    <p class="sub">Every plate comes with our red chilli chutney and mayo dip.</p>
+    <div class="chips" id="chips"></div>
+    <div class="menu-grid" id="menuGrid"><p class="muted">Loading the menu…</p></div>
+  </section>
+
+  <section class="section story" id="story">
+    <h2>Made by hand, every day</h2>
+    <div class="story-grid">
+      <div><h3>Folded to order</h3><p>Dough is rolled each morning and every momo is pleated by hand, never bought in frozen.</p></div>
+      <div><h3>Small batches</h3><p>We steam and fry in small batches so what reaches your plate is hot and juicy.</p></div>
+      <div><h3>Our own sauces</h3><p>The chutney, schezwan and mayo are mixed in our kitchen, so the flavour is ours alone.</p></div>
+    </div>
+  </section>
+
+  <section class="section order" id="order">
+    <h2>Your order</h2>
+    <div class="order-wrap">
+      <div class="basket">
+        <ul id="basketList"><li class="muted">Your basket is empty. Add momos from the menu.</li></ul>
+        <p class="total">Total <strong id="total">₹0</strong></p>
+      </div>
+      <form id="orderForm" novalidate>
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Phone number<input name="phone" type="tel" required inputmode="tel" autocomplete="tel"></label>
+        <label>Delivery address or pickup note<textarea name="address" rows="3" required></textarea></label>
+        <fieldset class="pay"><legend>Payment</legend>
+          <label class="opt"><input type="radio" name="method" value="online" checked> Pay online (UPI, cards, netbanking)</label>
+          <label class="opt"><input type="radio" name="method" value="cod"> Cash on delivery</label>
+        </fieldset>
+        <button class="btn btn-yellow" type="submit">Place order</button>
+        <p id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="visit">
+    <h2>Find us</h2>
+    <div class="visit-grid">
+      <div>
+        <p class="big">Ptown Momos Factory<br>Ajmeera Colony</p>
+        <p class="muted">Open daily, 12 pm to 11 pm</p>
+        <p><a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+                 <a class="btn btn-ghost" id="waLink2" href="#" target="_blank" rel="noopener">Order on WhatsApp (2nd number)</a>
+ </p>
+      </div>
+      <iframe title="Map of Ajmeera Colony" loading="lazy" src="https://www.google.com/maps?q=Ajmera+Colony+Pimpri+Pune&output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer><p>© <span id="yr"></span> Ptown Momos Factory. Ajmeera Colony.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
