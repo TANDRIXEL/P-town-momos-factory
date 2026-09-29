@@ -92,3 +92,5 @@ footer{padding:28px;text-align:center;background:var(--wine);color:var(--gold-so
 .opt{display:flex;align-items:center;gap:10px;font-weight:400}
 input[type=radio]{width:20px;height:20px;padding:0;accent-color:var(--gold)}
 .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+
+.wa-row{display:flex;gap:12px;flex-wrap:wrap}
