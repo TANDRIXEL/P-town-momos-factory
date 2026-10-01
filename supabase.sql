@@ -7,7 +7,8 @@ create table menu_items (
   price numeric not null,
   category text not null,
   available boolean default true,
-  sort int default 0
+  sort int default 0,
+  vegetarian boolean default false
 );
 
 create table orders (
@@ -18,7 +19,8 @@ create table orders (
   address text not null,
   items jsonb not null,
   total numeric not null,
-  status text default 'new'
+  status text default 'new',
+  payment_status text default 'pending'
 );
 
 alter table menu_items enable row level security;
@@ -28,10 +30,10 @@ alter table orders enable row level security;
 create policy "public read menu" on menu_items for select using (available = true);
 create policy "public place order" on orders for insert with check (true);
 
-insert into menu_items (name, description, price, category, sort) values
-('Veg Steamed Momos','Cabbage, carrot and spring onion, steamed.',80,'Steamed',1),
-('Chicken Steamed Momos','Juicy minced chicken with ginger and garlic.',100,'Steamed',2),
-('Paneer Momos','Soft paneer with herbs and pepper.',110,'Steamed',3),
-('Chicken Fried Momos','Crisp outside, juicy inside.',120,'Fried',4),
-('Schezwan Fried Momos','Tossed in our house schezwan sauce.',130,'Fried',5),
-('Tandoori Chicken Momos','Marinated and charred in the tandoor.',150,'Tandoori',6);
+insert into menu_items (name, description, price, category, sort, vegetarian) values
+('Veg Steamed Momos','Cabbage, carrot and spring onion, steamed.',80,'Steamed',1,true),
+('Chicken Steamed Momos','Juicy minced chicken with ginger and garlic.',100,'Steamed',2,false),
+('Paneer Momos','Soft paneer with herbs and pepper.',110,'Steamed',3,true),
+('Chicken Fried Momos','Crisp outside, juicy inside.',120,'Fried',4,false),
+('Schezwan Fried Momos','Tossed in our house schezwan sauce.',130,'Fried',5,true),
+('Tandoori Chicken Momos','Marinated and charred in the tandoor.',150,'Tandoori',6,false);
