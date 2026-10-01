@@ -18,8 +18,8 @@ app.js              — Menu loading, cart logic, order submission
 admin.html          — Order management (password protected)
 admin.js            — Fetches and displays orders from Supabase
 privacy.html        — Privacy policy
-supabase.sql        — Database schema
-migrations/         — Database migration files
+supabase/schema.sql — Database schema
+supabase/migrations/ — Database migration files
 sitemap.xml         — SEO sitemap
 vercel.json         — Vercel deployment config
 ```
@@ -36,8 +36,8 @@ vercel.json         — Vercel deployment config
 ## Database Setup (Supabase)
 
 1. Create a Supabase project at [supabase.com](https://supabase.com)
-2. Go to **SQL Editor** and run `supabase.sql`
-3. Run `migrations/001_add_payment_status.sql` to add missing columns
+2. Go to **SQL Editor** and run `supabase/schema.sql`
+3. Run `supabase/migrations/001_add_payment_status.sql` to add missing columns
 4. Copy your project URL and anon key from **Project Settings > API**
 5. Update `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `app.js` and `admin.js`
 
