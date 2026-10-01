@@ -210,7 +210,7 @@ $('#checkoutForm').addEventListener('submit', async (event) => {
     $('#checkoutStatus').textContent = err.message;
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Review prototype order';
+    btn.textContent = 'Place order';
   }
 });
 

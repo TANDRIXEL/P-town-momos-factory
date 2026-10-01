@@ -91,7 +91,7 @@
                 Order on WhatsApp
               </a>
             </div>
-            <p class="prototype-note">Checkout here is a design preview. Orders and payments are not submitted.</p>
+            <p class="order-note">Your order will be saved and we will call you to confirm.</p>
           </aside>
         </div>
       </div>
@@ -117,14 +117,14 @@
   <dialog id="checkoutDialog" aria-labelledby="checkoutTitle">
     <div class="dialog-inner">
       <div class="dialog-top"><div><p class="eyebrow">Your order</p><h2 class="dialog-title" id="checkoutTitle">A few details.</h2></div><button class="close-dialog" type="button" id="closeDialog" aria-label="Close checkout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
-      <div class="preview-banner"><strong>Prototype checkout:</strong> this preview does not place an order or process payment.</div>
+      <div class="preview-banner"><strong>Review your order:</strong> confirm your details below, then place your order.</div>
       <ul class="checkout-items" id="checkoutItems"></ul>
       <form class="checkout-form" id="checkoutForm" novalidate="">
         <div class="form-field"><label for="customerName">Your name</label><input id="customerName" name="name" autocomplete="name" required=""><span class="field-error" id="nameError"></span></div>
         <div class="form-field"><label for="customerPhone">Phone number</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required=""><span class="field-error" id="phoneError"></span></div>
         <div class="form-field"><label for="customerAddress">Delivery address or pickup note</label><textarea id="customerAddress" name="address" autocomplete="street-address" required=""></textarea><span class="field-error" id="addressError"></span></div>
         <fieldset class="payment-options"><legend class="form-legend">Payment preference</legend><label class="payment-choice"><input type="radio" name="payment" value="Online payment" checked=""> Online payment (UPI, cards, netbanking)</label><label class="payment-choice"><input type="radio" name="payment" value="Cash on delivery"> Cash on delivery</label></fieldset>
-        <button class="button button-primary" type="submit">Review prototype order</button>
+        <button class="button button-primary" type="submit">Place order</button>
         <p class="form-status" id="checkoutStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
