@@ -1,6 +1,39 @@
 const SUPABASE_URL = 'https://eknxhahsqiqigrqymblt.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrbnhoYWhzcWlxaWdycXltYmx0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTkwODcsImV4cCI6MjEwNjI3NTA4N30.TnzeFhc6jnh0cS6yJ5uEVYyOFAgPUQTHZV8NET4_X9o';
 
+// Simple auth gate — password should be changed for production
+const ADMIN_PASSWORD = 'ptown2026';
+
+// Check if already authenticated
+if (sessionStorage.getItem('adminAuthed') === 'true') {
+  showAdmin();
+} else {
+  document.getElementById('authGate').style.display = 'grid';
+  document.getElementById('adminContent').style.display = 'none';
+}
+
+function showAdmin() {
+  document.getElementById('authGate').style.display = 'none';
+  document.getElementById('adminContent').style.display = 'block';
+  loadOrders();
+}
+
+document.getElementById('unlockBtn').addEventListener('click', () => {
+  const input = document.getElementById('adminPassword');
+  const error = document.getElementById('authError');
+  if (input.value === ADMIN_PASSWORD) {
+    sessionStorage.setItem('adminAuthed', 'true');
+    showAdmin();
+  } else {
+    error.textContent = 'Incorrect password.';
+    input.value = '';
+  }
+});
+
+document.getElementById('adminPassword').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('unlockBtn').click();
+});
+
 async function loadOrders() {
   const container = document.getElementById('ordersContainer');
   container.innerHTML = '<p class="empty-orders">Loading orders…</p>';
@@ -48,4 +81,3 @@ async function loadOrders() {
 }
 
 document.getElementById('refreshOrders').addEventListener('click', loadOrders);
-loadOrders();

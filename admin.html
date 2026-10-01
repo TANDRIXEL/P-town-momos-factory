@@ -28,20 +28,31 @@
   </style>
 </head>
 <body>
-  <header class="admin-header">
-    <div class="shell" style="display:flex;justify-content:space-between;align-items:center;">
-      <h1>Orders — Ptown Momos Factory</h1>
-      <a href="/index.html">← Back to site</a>
+  <div id="authGate" style="display:grid;place-items:center;min-height:100vh;padding:20px;">
+    <div style="text-align:center;max-width:360px;">
+      <h2 style="font:600 1.5rem var(--serif);margin-bottom:8px;">Admin Access</h2>
+      <p style="color:var(--muted);margin-bottom:20px;">Enter the admin password to view orders.</p>
+      <input type="password" id="adminPassword" placeholder="Password" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:12px;">
+      <button class="button button-primary" id="unlockBtn" style="width:100%;">Unlock</button>
+      <p id="authError" style="color:#b51a1a;font-size:.85rem;margin-top:10px;"></p>
     </div>
-  </header>
-  <main class="admin-main">
-    <div class="shell">
-      <button class="button button-outline refresh-btn" id="refreshOrders">Refresh</button>
-      <div id="ordersContainer">
-        <p class="empty-orders">Loading orders…</p>
+  </div>
+  <div id="adminContent" style="display:none;">
+    <header class="admin-header">
+      <div class="shell" style="display:flex;justify-content:space-between;align-items:center;">
+        <h1>Orders — Ptown Momos Factory</h1>
+        <a href="/index.html">← Back to site</a>
       </div>
-    </div>
-  </main>
+    </header>
+    <main class="admin-main">
+      <div class="shell">
+        <button class="button button-outline refresh-btn" id="refreshOrders">Refresh</button>
+        <div id="ordersContainer">
+          <p class="empty-orders">Loading orders…</p>
+        </div>
+      </div>
+    </main>
+  </div>
   <script src="admin.js"></script>
 </body>
 </html>

@@ -1,3 +1,11 @@
+// ---- Error monitoring ----
+window.addEventListener('error', (e) => {
+  console.error('Site error:', e.error || e.message);
+});
+window.addEventListener('unhandledrejection', (e) => {
+  console.error('Unhandled rejection:', e.reason);
+});
+
 // ---- Supabase config ----
 const SUPABASE_URL = 'https://eknxhahsqiqigrqymblt.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrbnhoYWhzcWlxaWdycXltYmx0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTkwODcsImV4cCI6MjEwNjI3NTA4N30.TnzeFhc6jnh0cS6yJ5uEVYyOFAgPUQTHZV8NET4_X9o';
@@ -18,6 +26,19 @@ let MENU = [];
 const cart = new Map();
 let activeCategory = 'All';
 let toastTimer;
+
+// Cart persistence
+function saveCart() {
+  localStorage.setItem('ptown_cart', JSON.stringify([...cart.entries()]));
+}
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('ptown_cart'));
+    if (saved && Array.isArray(saved)) {
+      saved.forEach(([id, qty]) => cart.set(id, qty));
+    }
+  } catch (e) { /* ignore */ }
+}
 
 const $ = (selector) => document.querySelector(selector);
 const rupees = (amount) => `₹${Number(amount).toLocaleString('en-IN')}`;
@@ -93,6 +114,7 @@ function announce(message) {
 function changeCart(id, amount) {
   const next = (cart.get(id) || 0) + amount;
   if (next > 0) cart.set(id, next); else cart.delete(id);
+  saveCart();
   renderCart();
   const item = MENU.find((entry) => String(entry.id) === String(id));
   if (amount > 0 && item) announce(`${item.name} added to your basket.`);
@@ -153,8 +175,19 @@ async function updateOrderStatus(orderId, paymentStatus) {
   });
 }
 
+let lastOrderTime = 0;
+const ORDER_COOLDOWN = 5000; // 5 seconds between orders
+
 $('#checkoutForm').addEventListener('submit', async (event) => {
   event.preventDefault();
+
+  // Rate limiting
+  const now = Date.now();
+  if (now - lastOrderTime < ORDER_COOLDOWN) {
+    $('#checkoutStatus').textContent = `Please wait ${Math.ceil((ORDER_COOLDOWN - (now - lastOrderTime)) / 1000)}s before placing another order.`;
+    return;
+  }
+
   const form = event.currentTarget;
   const valid = validation.map(({ input, error, check }) => showError(input, error, check(input.value))).every(Boolean);
   if (!valid) { validation.find(({ input }) => input.getAttribute('aria-invalid') === 'true').input.focus(); return; }
@@ -176,6 +209,7 @@ $('#checkoutForm').addEventListener('submit', async (event) => {
   btn.textContent = 'Placing order…';
 
   try {
+    lastOrderTime = now;
     const res = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
       method: 'POST',
       headers: {
@@ -203,6 +237,7 @@ $('#checkoutForm').addEventListener('submit', async (event) => {
 
     $('#checkoutDialog').close();
     cart.clear();
+    saveCart();
     renderCart();
     form.reset();
     announce(`Order #${order.id} placed! We will call you to confirm.`);
@@ -218,6 +253,7 @@ $('#year').textContent = new Date().getFullYear();
 
 // Initialize
 (async function init() {
+  loadCart();
   $('#menuGrid').innerHTML = '<p class="empty-orders">Loading menu…</p>';
   MENU = await loadMenu();
   renderCategories();
