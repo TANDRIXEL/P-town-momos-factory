@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Ptown Momos Factory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: var(--surface-soft); }
+    .admin-header { padding: 24px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .admin-header h1 { font: 600 1.5rem var(--serif); margin: 0; }
+    .admin-header a { color: var(--chili); text-decoration: none; font-size: .9rem; }
+    .admin-main { padding: 32px 0; }
+    .orders-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); }
+    .orders-table th, .orders-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: .88rem; }
+    .orders-table th { background: var(--surface-soft); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+    .orders-table tr:last-child td { border-bottom: 0; }
+    .status { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+    .status-new { background: #e8f4fd; color: #1a6fb5; }
+    .status-pending { background: #fff4e0; color: #b57a1a; }
+    .status-paid { background: #e6f7e6; color: #2d8a2d; }
+    .status-failed { background: #fde8e8; color: #b51a1a; }
+    .empty-orders { padding: 60px 20px; text-align: center; color: var(--muted); }
+    .refresh-btn { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="shell" style="display:flex;justify-content:space-between;align-items:center;">
+      <h1>Orders — Ptown Momos Factory</h1>
+      <a href="/index.html">← Back to site</a>
+    </div>
+  </header>
+  <main class="admin-main">
+    <div class="shell">
+      <button class="button button-outline refresh-btn" id="refreshOrders">Refresh</button>
+      <div id="ordersContainer">
+        <p class="empty-orders">Loading orders…</p>
+      </div>
+    </div>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

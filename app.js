@@ -112,7 +112,12 @@ function showError(input, errorElement, message) {
 
 const validation = [
   { input: $('#customerName'), error: $('#nameError'), check: (value) => value.trim() ? '' : 'Enter your name so the team knows who to contact.' },
-  { input: $('#customerPhone'), error: $('#phoneError'), check: (value) => value.replace(/\D/g, '').length >= 10 ? '' : 'Enter a phone number with at least 10 digits.' },
+  { input: $('#customerPhone'), error: $('#phoneError'), check: (value) => {
+    const digits = value.replace(/\D/g, '');
+    if (digits.length < 10) return 'Enter a phone number with at least 10 digits.';
+    if (digits.length > 10) return 'Enter a 10-digit phone number (without +91).';
+    return '';
+  } },
   { input: $('#customerAddress'), error: $('#addressError'), check: (value) => value.trim() ? '' : 'Add a delivery address or a pickup note.' },
 ];
 validation.forEach(({ input, error, check }) => input.addEventListener('blur', () => showError(input, error, check(input.value))));
@@ -213,6 +218,7 @@ $('#year').textContent = new Date().getFullYear();
 
 // Initialize
 (async function init() {
+  $('#menuGrid').innerHTML = '<p class="empty-orders">Loading menu…</p>';
   MENU = await loadMenu();
   renderCategories();
   renderMenu();
