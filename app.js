@@ -136,12 +136,77 @@ $('#checkoutButton').addEventListener('click', () => {
 });
 $('#closeDialog').addEventListener('click', () => $('#checkoutDialog').close());
 $('#checkoutDialog').addEventListener('click', (event) => { if (event.target === $('#checkoutDialog')) $('#checkoutDialog').close(); });
-$('#checkoutForm').addEventListener('submit', (event) => {
+async function updateOrderStatus(orderId, paymentStatus) {
+  await fetch(`${SUPABASE_URL}/rest/v1/orders?id=eq.${orderId}`, {
+    method: 'PATCH',
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ payment_status: paymentStatus }),
+  });
+}
+
+$('#checkoutForm').addEventListener('submit', async (event) => {
   event.preventDefault();
+  const form = event.currentTarget;
   const valid = validation.map(({ input, error, check }) => showError(input, error, check(input.value))).every(Boolean);
   if (!valid) { validation.find(({ input }) => input.getAttribute('aria-invalid') === 'true').input.focus(); return; }
-  const method = new FormData(event.currentTarget).get('payment');
-  $('#checkoutStatus').textContent = `${method} selected. This prototype did not place an order or collect payment.`;
+
+  const method = new FormData(form).get('payment');
+  const entries = cartEntries();
+  const payload = {
+    customer_name: form.name.value.trim(),
+    phone: form.phone.value.replace(/\D/g, ''),
+    address: form.address.value.trim(),
+    items: entries.map(({ item, quantity }) => ({ id: item.id, name: item.name, price: item.price, quantity })),
+    total: cartTotal(),
+    status: 'new',
+    payment_status: 'pending',
+  };
+
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true;
+  btn.textContent = 'Placing order…';
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation',
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || 'Failed to place order. Please try again.');
+    }
+    const [order] = await res.json();
+
+    if (method === 'Online payment') {
+      // Razorpay integration placeholder
+      // When Razorpay keys are available, replace this with actual Razorpay checkout
+      $('#checkoutStatus').textContent = 'Razorpay integration pending. Order saved as pending payment.';
+      await updateOrderStatus(order.id, 'pending');
+    } else {
+      await updateOrderStatus(order.id, 'pending');
+    }
+
+    $('#checkoutDialog').close();
+    cart.clear();
+    renderCart();
+    form.reset();
+    announce(`Order #${order.id} placed! We will call you to confirm.`);
+  } catch (err) {
+    $('#checkoutStatus').textContent = err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Review prototype order';
+  }
 });
 
 $('#year').textContent = new Date().getFullYear();
