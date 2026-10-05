@@ -3,41 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Ptown Momos Factory</title>
+  <meta name="theme-color" content="#fffefa">
+  <meta name="description" content="How Ptown Momos Factory handles basket details, WhatsApp order requests, and links to third-party services.">
+  <title>Privacy — Ptown Momos Factory</title>
+  <meta property="og:title" content="Privacy — Ptown Momos Factory">
+  <meta property="og:description" content="Learn how the Ptown Momos Factory website handles your information.">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="interior-page privacy-page">
+  <div class="announcement"><strong>Freshly folded</strong><span aria-hidden="true"> · </span>Made in small batches<span aria-hidden="true"> · </span>Ajmeera Colony</div>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="Ptown Momos Factory home">
-        <img class="brand-logo" src="assets/logo.jpeg" width="1024" height="1024" alt="Ptown Momos Factory logo">
-        <span><span class="brand-name">Ptown Momos Factory</span><span class="brand-caption">Ajmeera Colony · Pune</span></span>
-      </a>
+      <a class="brand" href="index.html" aria-label="Ptown Momos Factory home"><img class="brand-logo" src="assets/logo.jpeg" width="1024" height="1024" alt=""><span><span class="brand-name">Ptown Momos Factory</span><span class="brand-caption">Ajmeera Colony · Pune</span></span></a>
+      <a class="button button-outline" href="index.html">Back to site</a>
     </div>
   </header>
-  <main>
+  <main id="top">
     <section class="section">
-      <div class="shell" style="max-width:720px;">
-        <h1 style="font:600 2rem var(--serif);margin-bottom:24px;">Privacy Policy</h1>
-        <p style="color:var(--muted);margin-bottom:16px;">Last updated: October 2026</p>
+      <article class="shell privacy-content" data-od-id="privacy-content">
+        <p class="eyebrow">Your information</p>
+        <h1 class="serif">Privacy policy</h1>
+        <p class="privacy-updated">Last updated: 5 October 2026</p>
 
-        <h2 style="font:600 1.2rem var(--serif);margin:24px 0 8px;">Information We Collect</h2>
-        <p style="color:var(--muted);">When you place an order, we collect your name, phone number, and delivery address. This information is used solely to process and deliver your order.</p>
+        <h2>Basket and checkout</h2>
+        <p>The menu stores basket item IDs and quantities in your browser so your selection can remain available while you browse. When you prepare a checkout request, the name, phone number, delivery address (if provided), items, and notes are used to create a pre-filled WhatsApp message. The website does not submit that message or save an order. The message is shared with the shop only if you continue to WhatsApp and choose Send there.</p>
 
-        <h2 style="font:600 1.2rem var(--serif);margin:24px 0 8px;">How We Use Your Information</h2>
-        <p style="color:var(--muted);">We use your contact details to confirm your order, coordinate delivery, and reach you if there are any issues. We do not sell or share your personal data with third parties.</p>
+        <h2>Third-party services</h2>
+        <p>If you choose a Zomato or magicpin link, the order is handled by that platform under its own terms. If you send a WhatsApp message, WhatsApp receives the message. The Visit us page embeds Google Maps, and the site requests typefaces from Google Fonts. These third-party services operate under their own privacy terms; the website does not control their data practices.</p>
 
-        <h2 style="font:600 1.2rem var(--serif);margin:24px 0 8px;">Data Storage</h2>
-        <p style="color:var(--muted);">Order data is stored securely in our database. We retain order records for operational purposes only.</p>
+        <h2>Database and payments</h2>
+        <p>The current website reads the available menu from its database. It does not save customer orders, process online payments, or store checkout contact details in that database. Online payment is not currently available through this website.</p>
 
-        <h2 style="font:600 1.2rem var(--serif);margin:24px 0 8px;">Contact</h2>
-        <p style="color:var(--muted);">For any privacy concerns, reach us at +91 88570 29826.</p>
-      </div>
+        <h2>Contact</h2>
+        <p>For questions about this notice, contact Ptown Momos Factory at <a href="https://wa.me/918857029826" target="_blank" rel="noopener noreferrer">+91 88570 29826 on WhatsApp</a>.</p>
+      </article>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand-group"><img class="footer-logo" src="assets/logo.jpeg" width="1024" height="1024" alt="Ptown Momos Factory logo"><span class="footer-brand">Ptown Momos Factory</span></div><p class="footer-copy">Freshly folded in Ajmeera Colony · 2026</p><a class="footer-top" href="index.html">Back to site ↑</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand-group"><img class="footer-logo" src="assets/logo.jpeg" width="1024" height="1024" alt=""><span class="footer-brand">Ptown Momos Factory</span></div><p class="footer-copy">Freshly folded in Ajmeera Colony · <span id="year"></span></p><a class="footer-top" href="#top">Back to top ↑</a></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

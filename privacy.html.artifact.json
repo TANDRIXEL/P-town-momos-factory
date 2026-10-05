@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "P-town-momos-factory/privacy.html",
+  "entry": "P-town-momos-factory/privacy.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-10-05T07:06:37.818Z",
+  "updatedAt": "2026-10-05T07:06:37.818Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

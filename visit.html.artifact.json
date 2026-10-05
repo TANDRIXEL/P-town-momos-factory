@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "P-town-momos-factory/visit.html",
+  "entry": "P-town-momos-factory/visit.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-10-05T07:47:29.238Z",
+  "updatedAt": "2026-10-05T07:47:29.238Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
