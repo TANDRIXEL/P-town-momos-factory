@@ -21,9 +21,19 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080`. Opening the pages as `file://` may block the Supabase request.
 
+## Browser config / .env
+
+Copy `.env.example` to `.env`, fill in the values, then generate the ignored browser config:
+
+```bash
+./scripts/env-to-config.sh
+```
+
+This writes `config.local.js`, which `menu.html` and `checkout.html` load before their scripts.
+
 ## Supabase
 
-`menu.js` and `checkout.js` use the same Supabase project URL and public anonymous key. The anonymous key is visible in browser code by design; it is not a secret. Never place a Supabase service-role key or payment secret in a client-side file.
+`menu.js` and `checkout.js` use the same Supabase project URL and public anonymous key. The current Supabase project URL and public anonymous key should come from `config.local.js`, generated from `.env`. The anonymous key is visible in browser code by design; it is not a secret. Never place a Supabase service-role key or payment secret in a client-side file.
 
 The only public data access the current site needs is reading rows from `menu_items` where `available = true`. Row Level Security must remain enabled. The `orders` table must have no anonymous read, insert, or update policy.
 
