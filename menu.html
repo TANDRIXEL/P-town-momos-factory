@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffefa">
+  <meta name="description" content="Browse steamed, fried, and tandoori momos from Ptown Momos Factory in Ajmeera Colony, Pune.">
+  <title>Menu — Ptown Momos Factory</title>
+  <meta property="og:title" content="Menu — Ptown Momos Factory">
+  <meta property="og:description" content="Find your favourite fold. Browse momos from our Ajmeera Colony kitchen.">
+  <meta property="og:image" content="assets/logo.jpeg">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+  <div class="announcement"><strong>Freshly folded</strong><span aria-hidden="true"> · </span>Made in small batches<span aria-hidden="true"> · </span>Ajmeera Colony</div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Ptown Momos Factory home">
+        <img class="brand-logo" src="assets/logo.jpeg" width="1024" height="1024" alt="">
+        <span><span class="brand-name">Ptown Momos Factory</span><span class="brand-caption">Ajmeera Colony · Pune</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation" data-od-id="main-nav">
+        <a href="index.html">Home</a><a href="menu.html" aria-current="page">Menu</a><a href="our-kitchen.html">Our kitchen</a><a href="visit.html">Find us</a>
+      </nav>
+      <div class="header-actions"><a class="basket-jump" data-od-id="basket-jump" href="#basket"><span>Basket</span><span class="cart-count" id="header-count">0</span></a></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="menu-intro" data-od-id="menu-intro">
+      <div class="shell menu-intro-inner">
+        <div>
+          <p class="eyebrow">Ptown kitchen · Ajmeera Colony</p>
+          <h1 class="serif" data-od-id="menu-title">Find your<br><em>favourite fold.</em></h1>
+          <p class="menu-intro-copy">Steamed, fried, or tandoori. Every plate comes with red chilli chutney and mayo dip.</p>
+          <div class="menu-order-platforms" data-od-id="menu-order-platforms" aria-label="Also order on"><span>Also order on</span><a href="https://www.zomato.com/pune/p-town-momo-factory-2-pimpri" target="_blank" rel="noopener noreferrer" data-od-id="menu-order-zomato">Zomato <span aria-hidden="true">↗</span></a><a href="https://magicpin.in/Pune/Masulkar-Colony/Restaurant/P-Town-Momo-Factory/store/1556645?srsltid=AU7gw4WeJVtoQ_XWwAfOWCrkkZ6gajyK17UXo_SH5aEUbNccqvgJZJ-K" target="_blank" rel="noopener noreferrer" data-od-id="menu-order-magicpin">magicpin <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="menu-intro-mark" aria-hidden="true"><span>Steamed</span><span>Fried</span><span>Tandoori</span></div>
+      </div>
+    </section>
+
+    <section class="menu-workspace" id="menu-list" data-od-id="menu-workspace">
+      <div class="shell menu-workspace-grid">
+        <div class="menu-main-column">
+          <div class="menu-page-head">
+            <div><p class="eyebrow">Made fresh each day</p><h2 class="menu-list-title">The menu</h2></div>
+            <p class="menu-result-count" id="result-count" aria-live="polite">Loading menu…</p>
+          </div>
+          <div class="menu-page-categories" id="menu-categories" role="group" aria-label="Filter menu by preparation" data-od-id="menu-filters"></div>
+          <p class="sr-only" id="menu-status" role="status" aria-live="polite"></p>
+          <div class="menu-page-grid" id="menu-grid" aria-busy="true" data-od-id="menu-dish-grid">
+            <div class="menu-loading" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <div class="menu-error" id="menu-error" hidden>
+            <p class="eyebrow">Menu temporarily unavailable</p>
+            <p>We couldn't load today's menu. Please try again in a moment, or message us on WhatsApp for help.</p>
+            <button class="button button-outline" id="retry-menu" type="button">Try again</button>
+            <a class="text-link" href="https://wa.me/918857029826?text=Hi%20Ptown%20Momos%20Factory%2C%20could%20you%20share%20today%27s%20menu%3F" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="basket-panel" id="basket" aria-labelledby="basket-title" data-od-id="basket-panel">
+          <div class="basket-panel-top"><p class="eyebrow">Your selection</p><h2 id="basket-title">Your basket<span class="basket-count-label" id="basket-count-label">0 items</span></h2></div>
+          <ul class="basket-items" id="basket-items" aria-live="polite"><li class="basket-empty">Choose a favourite from the menu to get started.</li></ul>
+          <div class="basket-total"><span>Total</span><strong id="basket-total">₹0</strong></div>
+          <a class="button button-primary basket-whatsapp" id="checkout-link" href="checkout.html" data-od-id="checkout-link">Continue to checkout <span aria-hidden="true">→</span></a>
+          <p class="basket-note" id="basket-note">Prefer ordering apps? Order on <a href="https://www.zomato.com/pune/p-town-momo-factory-2-pimpri" target="_blank" rel="noopener noreferrer" data-od-id="basket-order-zomato">Zomato</a> or <a href="https://magicpin.in/Pune/Masulkar-Colony/Restaurant/P-Town-Momo-Factory/store/1556645?srsltid=AU7gw4WeJVtoQ_XWwAfOWCrkkZ6gajyK17UXo_SH5aEUbNccqvgJZJ-K" target="_blank" rel="noopener noreferrer" data-od-id="basket-order-magicpin">magicpin</a>. Or continue here to prepare a WhatsApp message.</p>
+          <a class="basket-back-link" href="index.html">Back to home <span aria-hidden="true">←</span></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand-group"><img class="footer-logo" src="assets/logo.jpeg" width="1024" height="1024" alt=""><span class="footer-brand">Ptown Momos Factory</span></div><p class="footer-copy">Freshly folded in Ajmeera Colony · <span id="year"></span></p><a class="footer-top" href="#top">Back to top ↑</a><a class="footer-privacy" href="privacy.html">Privacy</a></div></footer>
+  <div class="toast" id="menu-toast" role="status" aria-live="polite"></div>
+  <script src="menu-catalog.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
+
