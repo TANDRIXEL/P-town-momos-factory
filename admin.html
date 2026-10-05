@@ -3,56 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin — Ptown Momos Factory</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fffefa">
+  <title>Staff dashboard unavailable — Ptown Momos Factory</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    body { background: var(--surface-soft); }
-    .admin-header { padding: 24px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
-    .admin-header h1 { font: 600 1.5rem var(--serif); margin: 0; }
-    .admin-header a { color: var(--chili); text-decoration: none; font-size: .9rem; }
-    .admin-main { padding: 32px 0; }
-    .orders-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); }
-    .orders-table th, .orders-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: .88rem; }
-    .orders-table th { background: var(--surface-soft); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
-    .orders-table tr:last-child td { border-bottom: 0; }
-    .status { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
-    .status-new { background: #e8f4fd; color: #1a6fb5; }
-    .status-pending { background: #fff4e0; color: #b57a1a; }
-    .status-paid { background: #e6f7e6; color: #2d8a2d; }
-    .status-failed { background: #fde8e8; color: #b51a1a; }
-    .empty-orders { padding: 60px 20px; text-align: center; color: var(--muted); }
-    .refresh-btn { margin-bottom: 16px; }
-  </style>
 </head>
-<body>
-  <div id="authGate" style="display:grid;place-items:center;min-height:100vh;padding:20px;">
-    <div style="text-align:center;max-width:360px;">
-      <h2 style="font:600 1.5rem var(--serif);margin-bottom:8px;">Admin Access</h2>
-      <p style="color:var(--muted);margin-bottom:20px;">Enter the admin password to view orders.</p>
-      <input type="password" id="adminPassword" placeholder="Password" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:12px;">
-      <button class="button button-primary" id="unlockBtn" style="width:100%;">Unlock</button>
-      <p id="authError" style="color:#b51a1a;font-size:.85rem;margin-top:10px;"></p>
+<body class="interior-page">
+  <div class="announcement"><strong>Staff area</strong><span aria-hidden="true"> · </span>Ptown Momos Factory</div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Ptown Momos Factory home"><img class="brand-logo" src="assets/logo.jpeg" width="1024" height="1024" alt=""><span><span class="brand-name">Ptown Momos Factory</span><span class="brand-caption">Ajmeera Colony · Pune</span></span></a>
+      <a class="button button-outline" href="index.html">Back to site</a>
     </div>
-  </div>
-  <div id="adminContent" style="display:none;">
-    <header class="admin-header">
-      <div class="shell" style="display:flex;justify-content:space-between;align-items:center;">
-        <h1>Orders — Ptown Momos Factory</h1>
-        <a href="/index.html">← Back to site</a>
+  </header>
+  <main id="top">
+    <section class="section">
+      <div class="shell admin-unavailable" data-od-id="admin-unavailable">
+        <p class="eyebrow">Staff access</p>
+        <h1 class="serif">Orders dashboard is unavailable.</h1>
+        <p>Staff sign-in and server-side access controls are not configured. This site does not currently save orders to a database. Customer requests go through WhatsApp or the linked ordering apps.</p>
+        <a class="button button-primary" href="index.html">Return to the website</a>
       </div>
-    </header>
-    <main class="admin-main">
-      <div class="shell">
-        <button class="button button-outline refresh-btn" id="refreshOrders">Refresh</button>
-        <div id="ordersContainer">
-          <p class="empty-orders">Loading orders…</p>
-        </div>
-      </div>
-    </main>
-  </div>
-  <script src="admin.js"></script>
+    </section>
+  </main>
 </body>
 </html>
