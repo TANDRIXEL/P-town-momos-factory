@@ -3,3 +3,6 @@ screenshot-*.png
 DESIGN-MANIFEST.json
 DESIGN-HANDOFF.md
 HANDOVER-PLAN.md
+
+.env
+config.local.js

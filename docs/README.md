@@ -1,81 +1,56 @@
-# Ptown Momos Factory — Website
+# Ptown Momos Factory
 
-A static website for Ptown Momos Factory, Ajmeera Colony, Pune. Built with vanilla HTML/CSS/JS, Supabase backend, and deployed on Vercel.
+A static multi-page website for Ptown Momos Factory in Pune, built with HTML, CSS, and vanilla JavaScript and hosted on Vercel.
 
-## Tech Stack
+## Current customer flow
 
-- **Frontend:** Vanilla HTML, CSS, JavaScript (no framework, no build step)
-- **Backend:** Supabase (PostgreSQL database + REST API)
-- **Hosting:** Vercel (auto-deploy on Git push)
-- **Payments:** Razorpay (coming soon)
+- Home, Menu, Our kitchen, Visit us, Checkout, and Privacy are static pages.
+- The Menu page reads currently available items from Supabase using the public anonymous key.
+- The basket stores only menu item IDs and quantities in the visitor's browser (`localStorage`).
+- Checkout prepares a WhatsApp message. It does not create a database order or collect payment.
+- Zomato and magicpin links go to the shop listings supplied by the owner.
+- The admin page is intentionally disabled until staff authentication and authorization are implemented server-side.
 
-## Project Structure
+## Local preview
 
-```
-index.html          — Main website (menu, cart, checkout)
-style.css           — All styles
-app.js              — Menu loading, cart logic, order submission
-admin.html          — Order management (password protected)
-admin.js            — Fetches and displays orders from Supabase
-privacy.html        — Privacy policy
-supabase/schema.sql — Database schema
-supabase/migrations/ — Database migration files
-sitemap.xml         — SEO sitemap
-vercel.json         — Vercel deployment config
+Serve this directory as static files, for example:
+
+```bash
+python3 -m http.server 8080
 ```
 
-## Local Development
+Then open `http://localhost:8080`. Opening the pages as `file://` may block the Supabase request.
 
-1. Clone the repo
-2. Open `index.html` in a browser, or run a local server:
-   ```bash
-   python3 -m http.server 8080
-   ```
-3. Visit `http://localhost:8080`
+## Browser config / .env
 
-## Database Setup (Supabase)
+Copy `.env.example` to `.env`, fill in the values, then generate the ignored browser config:
 
-1. Create a Supabase project at [supabase.com](https://supabase.com)
-2. Go to **SQL Editor** and run `supabase/schema.sql`
-3. Run `supabase/migrations/001_add_payment_status.sql` to add missing columns
-4. Copy your project URL and anon key from **Project Settings > API**
-5. Update `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `app.js` and `admin.js`
+```bash
+./scripts/env-to-config.sh
+```
 
-## Admin Access
+This writes `config.local.js`, which `menu.html` and `checkout.html` load before their scripts.
 
-- Visit `/admin.html`
-- Enter the admin password (default: `ptown2026` — **change this in production**)
-- View all orders with status and payment info
+## Supabase
 
-## Updating the Menu
+`menu.js` and `checkout.js` use the same Supabase project URL and public anonymous key. The current Supabase project URL and public anonymous key should come from `config.local.js`, generated from `.env`. The anonymous key is visible in browser code by design; it is not a secret. Never place a Supabase service-role key or payment secret in a client-side file.
 
-1. Go to your Supabase dashboard
-2. Open the **Table Editor** → `menu_items`
-3. Add, edit, or remove items
-4. Changes reflect on the website immediately
+The only public data access the current site needs is reading rows from `menu_items` where `available = true`. Row Level Security must remain enabled. The `orders` table must have no anonymous read, insert, or update policy.
 
-## Deployment (Vercel)
+For a new Supabase project, run `supabase/schema.sql`. For an existing project created from the older schema, run `supabase/migrations/002_remove_public_order_insert.sql` in the Supabase SQL Editor, then inspect its policies in the dashboard. `001_add_payment_status.sql` is a legacy migration for older database versions; the current schema already includes those columns.
 
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com) and import the repo
-3. Vercel auto-detects the config and deploys
-4. Every push to `main` triggers a new deployment
+The live menu read was checked during the latest site audit. Customer order creation is not implemented. Do not enable order or payment claims until a trusted server endpoint, staff authentication, and verified payment flow are deployed.
 
-### Custom Domain
+## Deployment
 
-1. In Vercel, go to **Settings > Domains**
-2. Add your domain (e.g., `ptownmomofactory.in`)
-3. Update your DNS records as instructed
+Deploy the contents of `P-town-momos-factory` as a static Vercel project. See `docs/DEPLOY.md` for the release checklist. The project uses Vercel `cleanUrls`, so deployed page URLs omit `.html`.
 
-## Environment Variables
+## Project files
 
-For production, move these to environment variables:
-
-| Variable | Where | Purpose |
-|----------|-------|---------|
-| `SUPABASE_URL` | `app.js`, `admin.js` | Supabase project URL |
-| `SUPABASE_ANON_KEY` | `app.js`, `admin.js` | Supabase public key |
-
-## Support
-
-For issues or questions, contact the developer or open a GitHub issue.
+- `index.html`, `menu.html`, `our-kitchen.html`, `visit.html`, `checkout.html`, `privacy.html` — customer pages
+- `style.css` — shared design system and responsive styles
+- `menu.js`, `checkout.js` — public menu and WhatsApp request flow
+- `supabase/` — database schema and migrations
+- `admin.html` — static unavailable notice; not an orders dashboard
+- `app.js`, `admin.js` — retired client-side implementations, intentionally inert
+- `sitemap.xml` — public pages only

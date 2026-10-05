@@ -26,9 +26,10 @@ create table orders (
 alter table menu_items enable row level security;
 alter table orders enable row level security;
 
--- Visitors can read the menu and place orders. Only you (dashboard) can read orders.
+-- Public clients may read only currently available menu items.
 create policy "public read menu" on menu_items for select using (available = true);
-create policy "public place order" on orders for insert with check (true);
+-- There are intentionally no anonymous policies on orders. Order creation and
+-- staff access must be added behind a trusted, authenticated server endpoint.
 
 insert into menu_items (name, description, price, category, sort, vegetarian) values
 ('Veg Steamed Momos','Cabbage, carrot and spring onion, steamed.',80,'Steamed',1,true),
