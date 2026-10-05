@@ -1,5 +1,6 @@
-﻿const SUPABASE_URL = 'https://eknxhahsqiqigrqymblt.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrbnhoYWhzcWlxaWdycXltYmx0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTkwODcsImV4cCI6MjEwNjI3NTA4N30.TnzeFhc6jnh0cS6yJ5uEVYyOFAgPUQTHZV8NET4_X9o';
+const CONFIG = window.PTOWN_CONFIG || {};
+const SUPABASE_URL = CONFIG.supabaseUrl || '';
+const SUPABASE_ANON_KEY = CONFIG.supabaseAnonKey || '';
 const $ = (selector) => document.querySelector(selector);
 const rupees = (amount) => `\u20B9${Number(amount).toLocaleString('en-IN')}`;
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
