@@ -1,7 +1,8 @@
-# Plan v2 — Razorpay Integration & UI Improvements (TRACKED)
+# Historical plan — Razorpay Integration & UI Improvements
 
-**Scope:** Razorpay payment integration + UI/UX polish.
-**Goal:** Accept online payments and elevate the design to production quality.
+> **Status: deferred — do not implement as-is.** The current site uses WhatsApp-only checkout. It does not save orders or take payment, and the database intentionally has no anonymous `orders` writes. Do not re-enable public inserts, client-side payment updates, or payment status changes without a trusted server-side order and payment-verification flow.
+
+This document is kept only as a record of previously proposed work. The phases below are not active tasks and are not part of the current release scope.
 
 ---
 
@@ -104,13 +105,12 @@
 
 ---
 
-## Summary
+## Summary (historical)
 
-| Phase | Tasks | Priority |
-|-------|-------|----------|
-| 1. Razorpay | 1.1–1.5 | Critical |
-| 2. UI | 2.1–2.7 | High |
-| 3. Testing | 3.1–3.3 | Critical |
+| Phase | Tasks | Status |
+|-------|-------|--------|
+| 1. Razorpay | 1.1–1.5 | Deferred |
+| 2. UI | 2.1–2.7 | Partly superseded by the current design |
+| 3. Testing | 3.1–3.3 | Deferred with phase 1 |
 
-**Estimated effort:** 6–8 hours
-**Blocked by:** Razorpay account creation (Task 1.1)
+**Current scope:** WhatsApp checkout and menu browsing only. Online payments and stored orders require a separate, reviewed backend design.
