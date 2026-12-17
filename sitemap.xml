@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Canonical URLs match the checked-in static files. -->
   <url><loc>https://ptownmomofactory.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ptownmomofactory.in/menu</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ptownmomofactory.in/our-kitchen</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ptownmomofactory.in/visit</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ptownmomofactory.in/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://ptownmomofactory.in/menu.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ptownmomofactory.in/our-kitchen.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ptownmomofactory.in/visit.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ptownmomofactory.in/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
