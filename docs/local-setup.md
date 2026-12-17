@@ -37,13 +37,13 @@ This writes `config.local.js` in the repo root. If a required value is missing, 
 Serve the **repo root** so `config.local.js`, the pages, and `assets/` share one origin:
 
 ```sh
-npx serve .
+npm run serve
 ```
 
 Then open `http://localhost:8000/menu.html`.
 
 > [!TIP]
-> If `npx serve` is unavailable, use any other static server, such as `python3 -m http.server 8000`. The server must serve the repo root.
+> Any static server works, including `npx serve .` or `python3 -m http.server 8000`. It must serve the repo root.
 
 ## 5. Verify
 

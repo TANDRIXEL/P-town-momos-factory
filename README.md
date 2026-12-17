@@ -20,13 +20,15 @@ A static website for a neighbourhood momo kitchen in Ajmeera Colony, Pune. Custo
 | `scripts/generate-config.js` | Generates the gitignored browser config from env vars |
 | `vercel.json` | Vercel build command, output, and security headers |
 | `tests/` | Node unit tests |
+| `e2e/` | Playwright browser smoke tests |
+| `.github/workflows/ci.yml` | Unit, syntax, and browser checks on PRs |
 
 ## Quick start
 
 ```sh
 cp .env.example .env    # fill in the public Supabase URL and anon key
 npm run build           # writes config.local.js (gitignored)
-npx serve .             # or any static server; serve the repo root
+npm run serve           # serves the repo root
 ```
 
 Open `http://localhost:8000/menu.html`. Full steps are in [Local setup](docs/local-setup.md).
@@ -44,9 +46,11 @@ The build fails with a clear error if either required value is missing. See [Con
 ## Commands
 
 ```sh
-npm run build   # generate config.local.js from .env / environment
-npm test        # run unit tests
-npm run check   # syntax-check the site's JS files
+npm run build      # generate config.local.js from .env / environment
+npm run serve      # serve the repo root locally
+npm test           # run unit tests
+npm run test:e2e   # run browser smoke tests (needs Playwright Chromium)
+npm run check      # syntax-check the site's JS files
 ```
 
 ## Deployment

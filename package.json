@@ -4,7 +4,12 @@
   "private": true,
   "scripts": {
     "build": "node scripts/generate-config.js",
+    "serve": "node scripts/serve-static.js",
     "test": "node --test tests",
-    "check": "node --check app.js && node --check admin.js && node --check checkout.js && node --check menu.js && node --check menu-catalog.js && node --check whatsapp.js && node --check scripts/generate-config.js"
+    "test:e2e": "playwright test",
+    "check": "node --check app.js && node --check admin.js && node --check checkout.js && node --check menu.js && node --check menu-catalog.js && node --check whatsapp.js && node --check scripts/generate-config.js && node --check scripts/serve-static.js && node --check playwright.config.js && node --check e2e/site.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }
