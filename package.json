@@ -1,0 +1,10 @@
+{
+  "name": "ptown-momos-factory",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/generate-config.js",
+    "test": "node --test tests",
+    "check": "node --check app.js && node --check admin.js && node --check checkout.js && node --check menu.js && node --check menu-catalog.js && node --check whatsapp.js && node --check scripts/generate-config.js"
+  }
+}
