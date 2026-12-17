@@ -4,7 +4,6 @@
   const CONFIG = window.PTOWN_CONFIG || {};
   const SUPABASE_URL = CONFIG.supabaseUrl || '';
   const SUPABASE_ANON_KEY = CONFIG.supabaseAnonKey || '';
-  const WHATSAPP_NUMBER = CONFIG.whatsappNumber || '918857029826';
   const CART_KEY = 'ptown_cart';
   const $ = (selector) => document.querySelector(selector);
   const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -258,7 +257,7 @@
       '',
       'Please confirm item availability and the final amount. This is a request, not a confirmed order.',
     ].join('\n');
-    whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    whatsappLink.href = window.PTOWN_WHATSAPP.link(message);
     prepareButton.hidden = true;
     whatsappLink.hidden = false;
     handoffStatus.textContent = 'Review the message in WhatsApp and press Send. The team will confirm your order there.';
