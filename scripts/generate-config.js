@@ -34,6 +34,12 @@ function render(config) {
 }
 
 function main() {
+  // Local .env is optional; real environment variables always win on Vercel.
+  if (typeof process.loadEnvFile === 'function') {
+    const envFile = path.join(ROOT, '.env');
+    if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
+  }
+
   const { config, missing } = buildConfig(process.env);
   if (missing.length) {
     console.error(`Missing required environment variables: ${missing.join(', ')}`);
