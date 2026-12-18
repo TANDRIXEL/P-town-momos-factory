@@ -24,8 +24,9 @@
   function applyLinks() {
     document.querySelectorAll('[data-whatsapp-link]').forEach((element) => {
       element.href = link(element.dataset.whatsappText || '');
-      const label = element.querySelector('[data-whatsapp-number]');
-      if (label) label.textContent = formatNumber();
+    });
+    document.querySelectorAll('[data-whatsapp-number]').forEach((element) => {
+      element.textContent = formatNumber();
     });
   }
 

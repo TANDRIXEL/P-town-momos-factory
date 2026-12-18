@@ -23,7 +23,10 @@ function load(config = {}, entries = []) {
     window: { PTOWN_CONFIG: config },
     document: {
       readyState: 'complete',
-      querySelectorAll: () => elements,
+      querySelectorAll(selector) {
+        if (selector === '[data-whatsapp-number]') return elements.map((element) => element.labelNode).filter(Boolean);
+        return elements;
+      },
       addEventListener: () => {},
     },
   };

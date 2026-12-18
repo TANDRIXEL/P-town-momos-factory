@@ -565,8 +565,8 @@ dialog::backdrop { background: rgb(26 22 18 / 58%); backdrop-filter: blur(3px); 
 .checkout-field [aria-invalid="true"] { border-color: var(--chili); background: #fff8f4; }
 .checkout-form-error { min-height: 0; margin: 0; color: var(--chili-dark); font-size: .78rem; }
 .checkout-form-error:empty { display: none; }
-.checkout-submit, .checkout-whatsapp { width: 100%; min-height: 50px; margin-top: 2px; }
-.checkout-whatsapp[hidden] { display: none; }
+.checkout-submit, .checkout-whatsapp, .checkout-copy { width: 100%; min-height: 50px; margin-top: 2px; }
+.checkout-whatsapp[hidden], .checkout-copy[hidden] { display: none; }
 .checkout-form-note { margin: -4px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
 .checkout-empty { padding: 24px 0; }
 .checkout-empty > p:not(.eyebrow) { max-width: 38ch; margin: 9px 0 18px; color: var(--muted); font-size: .88rem; }

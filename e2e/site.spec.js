@@ -1,5 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
+test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+
 const STUB_URL = 'https://stub.supabase.co';
 const MENU = [
   { id: 1, name: 'Paneer Momos', description: 'Soft paneer with herbs.', price: 110, category: 'Steamed', sort: 1, vegetarian: true },
@@ -67,6 +69,16 @@ test('checkout prepares a WhatsApp request with the canonical number', async ({ 
   expect(message).toContain('Name: Test Customer');
   expect(message).toContain('Phone: +919876543210');
   expect(message).toContain('This is a request, not a confirmed order');
+
+  await expect(page.locator('#copy-message')).toBeVisible();
+  await page.locator('#copy-message').click();
+  await expect(page.locator('#handoff-status')).toHaveText(/message copied/i);
+});
+
+test('configured number is shown in checkout reassurance', async ({ page }) => {
+  await withStubConfig(page, '9998877766');
+  await page.goto('/checkout.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.checkout-assurance')).toContainText('+91 99988 77766');
 });
 
 test('configured WhatsApp number rewrites every static CTA', async ({ page }) => {

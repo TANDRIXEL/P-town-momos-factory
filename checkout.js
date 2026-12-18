@@ -12,6 +12,7 @@
   let cart = new Map();
   let availableItems = [];
   let menuReady = false;
+  let preparedMessage = '';
 
   const lines = $('#checkout-lines');
   const cartStatus = $('#cart-status');
@@ -27,6 +28,7 @@
   const pickupNoteField = $('#pickup-note-field');
   const prepareButton = $('#prepare-order');
   const whatsappLink = $('#open-whatsapp');
+  const copyButton = $('#copy-message');
   const handoffStatus = $('#handoff-status');
   const formError = $('#form-error');
 
@@ -73,6 +75,8 @@
   function invalidateHandoff() {
     whatsappLink.hidden = true;
     whatsappLink.href = '#';
+    copyButton.hidden = true;
+    preparedMessage = '';
     prepareButton.hidden = false;
     handoffStatus.textContent = 'Your details stay on this page until you choose to continue to WhatsApp.';
   }
@@ -257,9 +261,11 @@
       '',
       'Please confirm item availability and the final amount. This is a request, not a confirmed order.',
     ].join('\n');
+    preparedMessage = message;
     whatsappLink.href = window.PTOWN_WHATSAPP.link(message);
     prepareButton.hidden = true;
     whatsappLink.hidden = false;
+    copyButton.hidden = false;
     handoffStatus.textContent = 'Review the message in WhatsApp and press Send. The team will confirm your order there.';
     whatsappLink.focus();
   }
@@ -301,6 +307,16 @@
   });
   whatsappLink.addEventListener('click', () => {
     handoffStatus.textContent = 'WhatsApp opened in a new tab. Send the message there; the order is not confirmed until the team replies.';
+  });
+
+  copyButton.addEventListener('click', async () => {
+    if (!preparedMessage) return;
+    try {
+      await navigator.clipboard.writeText(preparedMessage);
+      handoffStatus.textContent = 'Message copied. Paste it into WhatsApp and press Send; the team will confirm your order there.';
+    } catch (_) {
+      handoffStatus.textContent = 'Copying is not available in this browser. Use the WhatsApp button instead.';
+    }
   });
 
   $('#year').textContent = new Date().getFullYear();
