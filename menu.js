@@ -108,61 +108,15 @@ function updateDishAction(id, changed = false) {
   if (action) action.innerHTML = dishActionMarkup(item, changed);
 }
 
-const DISH_PHOTOS = {
-  chickenSteam: { src: 'assets/dishes/CHICKEN-STEAM-MOMOS-90-.jpeg', alt: 'Chicken steamed momos served with chutney and dip' },
-  chickenFry: { src: 'assets/dishes/CHICKEN-FRY-MOMOS-100-.jpeg', alt: 'Chicken fried momos served with chutney and dip' },
-  chickenKurkure: { src: 'assets/dishes/CHICKEN-KURKURE-MOMOS-140-.jpeg', alt: 'Chicken kurkure momos served with chutney and dip' },
-  chickenSzechuan: { src: 'assets/dishes/CHICKEN-SZECHUAN-MOMOS-150-.jpeg', alt: 'Chicken Szechuan momos served with chutney and dip' },
-  vegFry: { src: 'assets/dishes/VEG-FRY-MOMOS-90-.jpeg', alt: 'Vegetable fried momos served with chutney and dip' },
-  vegKurkure: { src: 'assets/dishes/VEG-KUKURE-MOMOS-130-.jpeg', alt: 'Vegetable kurkure momos served with chutney and dip' },
-  vegChatpata: { src: 'assets/dishes/VEG-CHATPATA-MOMOS-120-.jpeg', alt: 'Vegetable chatpata momos served with chutney and dip' },
-  vegSzechuan: { src: 'assets/dishes/VEG-SZECHUAN-MOMOS-140-.jpeg', alt: 'Vegetable Szechuan momos served with chutney and dip' },
-  vegMalai: { src: 'assets/dishes/VEG-MALAI-MOMOS-150-.jpeg', alt: 'Vegetable malai momos served with chutney and dip' },
-  paneerSteam: { src: 'assets/dishes/PANEER-STEAM-MOMOS-100-.jpeg', alt: 'Paneer steamed momos served with chutney and dip' },
-  paneerFry: { src: 'assets/dishes/PANEER-FRY-MOMOS-110-.jpeg', alt: 'Paneer fried momos served with chutney and dip' },
-  paneerChatpata: { src: 'assets/dishes/PANEER-CHATPATA-MOMOS.jpeg', alt: 'Paneer chatpata momos served with chutney and dip' },
-};
-
-function photoForDish(item) {
-  const name = item.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const preparation = `${name} ${item.category.toLowerCase()}`;
-  const has = (word) => name.includes(word);
-  const fried = /\b(fried|fry)\b/.test(preparation);
-  const steamed = /\b(steamed|steam)\b/.test(preparation);
-  const kurkure = /\b(kurkure|kukure)\b/.test(name);
-  const chatpata = name.includes('chatpata');
-  const szechuan = /\b(szechuan|schezwan)\b/.test(name);
-
-  if (has('paneer')) {
-    if (chatpata) return DISH_PHOTOS.paneerChatpata;
-    if (fried) return DISH_PHOTOS.paneerFry;
-    if (steamed || item.category.toLowerCase() === 'steamed') return DISH_PHOTOS.paneerSteam;
-  }
-  if (has('chicken')) {
-    if (kurkure) return DISH_PHOTOS.chickenKurkure;
-    if (szechuan) return DISH_PHOTOS.chickenSzechuan;
-    if (fried) return DISH_PHOTOS.chickenFry;
-    if (steamed || item.category.toLowerCase() === 'steamed') return DISH_PHOTOS.chickenSteam;
-  }
-  if (item.vegetarian || /\b(veg|vegetarian)\b/.test(name)) {
-    if (chatpata) return DISH_PHOTOS.vegChatpata;
-    if (kurkure) return DISH_PHOTOS.vegKurkure;
-    if (szechuan) return DISH_PHOTOS.vegSzechuan;
-    if (has('malai')) return DISH_PHOTOS.vegMalai;
-    if (fried) return DISH_PHOTOS.vegFry;
-  }
-  return null;
-}
-
 function renderMenu() {
   const items = menuItems.filter((item) => selectedCategory === 'All' || item.category === selectedCategory);
   const displayItems = selectedCategory === 'All'
-    ? [...items].sort((first, second) => Number(Boolean(photoForDish(second))) - Number(Boolean(photoForDish(first))))
+    ? [...items].sort((first, second) => Number(Boolean(second.photo)) - Number(Boolean(first.photo)))
     : items;
   $('#result-count').textContent = `${items.length} ${items.length === 1 ? 'dish' : 'dishes'}`;
   $('#menu-status').textContent = `${items.length} ${items.length === 1 ? 'dish' : 'dishes'} shown for ${selectedCategory}.`;
   $('#menu-grid').innerHTML = displayItems.length ? displayItems.map((item) => {
-    const photo = item.photo || photoForDish(item);
+    const photo = item.photo;
     const photoMarkup = photo ? `<img class="dish-photo" src="${photo.src}" width="1024" height="1280" alt="${escapeHTML(photo.alt)}" loading="lazy" decoding="async">` : '';
     const descriptionMarkup = item.description ? `<p class="dish-description">${escapeHTML(item.description)}</p>` : '';
     return `<article class="menu-dish${photo ? ' has-photo' : ''}" data-od-id="dish-${escapeHTML(item.id)}">

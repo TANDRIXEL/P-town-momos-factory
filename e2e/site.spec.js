@@ -32,6 +32,7 @@ async function openMenu(page) {
   await stubMenu(page);
   await page.goto('/menu.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#result-count')).toHaveText('2 dishes');
+  await expect(page.locator('.menu-dish .dish-photo')).toHaveCount(2);
 }
 
 test('menu loads from Supabase and category filters work', async ({ page }) => {
