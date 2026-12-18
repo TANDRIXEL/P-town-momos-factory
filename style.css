@@ -69,6 +69,8 @@ a { color: inherit; }
 button { color: inherit; }
 img, svg { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--saffron); outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 11px 16px; border-radius: 8px; background: var(--ink); color: #fffefa; font-weight: 700; text-decoration: none; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
 .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .eyebrow { margin: 0; color: var(--chili); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
