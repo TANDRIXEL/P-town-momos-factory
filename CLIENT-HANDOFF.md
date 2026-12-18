@@ -17,7 +17,16 @@ The site does **not** take online payment, save orders, or send messages on the 
 | Website | https://ptownmomofactory.in |
 | Also on | Zomato, magicpin |
 
-These come from the page content and the WhatsApp configuration. Ask the developer before changing them yourself, because the number also appears in the deployment configuration.
+Only the WhatsApp number can be changed in the deployment configuration (`WHATSAPP_NUMBER`). The name, address, hours, domain, and ordering links are page content; ask the developer to change them. The number printed in the page source is a fallback for visitors without JavaScript.
+
+| Change | Where it lives |
+| --- | --- |
+| WhatsApp number | Vercel env var `WHATSAPP_NUMBER` |
+| Name, address, hours | The `.html` pages |
+| Domain name | Canonical tags, `sitemap.xml`, `robots.txt` |
+| Zomato, magicpin, and map links | The `.html` pages |
+| Dish names and prices | Supabase `menu_items` |
+| Dish photos | `menu-catalog.js` and `assets/dishes/` |
 
 ## Updating the menu
 
@@ -31,7 +40,7 @@ The menu is read from Supabase, not from the website files.
 The site updates on the next page load. No website code change or redeploy is needed for menu edits.
 
 > [!NOTE]
-> Dish photos come from the website, matched by dish name and preparation. Common names such as chicken steamed, paneer fried, veg schezwan, and kurkure already have a photo. Other new dishes appear without a photo until the developer adds one.
+> Dish photos come from the website, matched by an exact dish name or a known alias in `menu-catalog.js`. A renamed or new dish appears without a photo until the developer adds its name to that file and supplies the image.
 
 ## What is not included
 

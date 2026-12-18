@@ -31,6 +31,7 @@ create policy "public read menu" on menu_items for select using (available = tru
 -- There are intentionally no anonymous policies on orders. Order creation and
 -- staff access must be added behind a trusted, authenticated server endpoint.
 
+-- Example rows for a fresh project; remove this insert when importing an existing menu.
 insert into menu_items (name, description, price, category, sort, vegetarian) values
 ('Veg Steamed Momos','Cabbage, carrot and spring onion, steamed.',80,'Steamed',1,true),
 ('Chicken Steamed Momos','Juicy minced chicken with ginger and garlic.',100,'Steamed',2,false),

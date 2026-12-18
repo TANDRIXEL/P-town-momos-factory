@@ -41,7 +41,7 @@ Open `http://localhost:8000/menu.html`. Full steps are in [Local setup](docs/loc
 | `SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Public anon/publishable key |
 | `WHATSAPP_NUMBER` | No | Defaults to `918857029826`; 10-digit numbers get a `91` prefix |
 
-The build fails with a clear error if either required value is missing. See [Configuration](docs/configuration.md) for precedence and the security model.
+The build fails with a clear error if either required value is missing. Only these values are environment-driven; business copy, links, and dish photos are page content. See [Configuration](docs/configuration.md) for precedence, the security model, and what is edited in files instead.
 
 ## Commands
 
