@@ -43,7 +43,7 @@ npm run serve
 Then open `http://localhost:8000/menu.html`.
 
 > [!TIP]
-> Any static server works, including `npx serve .` or `python3 -m http.server 8000`. It must serve the repo root.
+> Any static server that serves the repo root works, for example `npx serve . -l 8000`.
 
 ## 5. Verify
 

@@ -44,3 +44,9 @@ That is why a key visible in browser dev tools is harmless here: it cannot read 
 ## Generated file
 
 `config.local.js` is generated at build time and gitignored. Do not edit or commit it. On Vercel it exists only in the deployed output.
+
+## Not controlled by environment variables
+
+The business name, address, opening hours, canonical domain, Zomato/magicpin/map links, and dish photos are page content or assets. Change them in the relevant files, not in environment variables. Dish names and prices live in Supabase.
+
+The number in the static `wa.me` links is a fallback for visitors without JavaScript. `npm test` includes a guard that fails if a Supabase URL/key or an unexpected `wa.me` number is committed to a runtime file.
