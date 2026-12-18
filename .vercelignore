@@ -1,0 +1,4 @@
+supabase/
+tests/
+.env.example
+RAZORPAY-UI-PLAN.md

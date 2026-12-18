@@ -6,3 +6,6 @@ HANDOVER-PLAN.md
 
 .env
 config.local.js
+node_modules/
+playwright-report/
+test-results/
