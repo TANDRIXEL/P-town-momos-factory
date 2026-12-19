@@ -1,5 +1,6 @@
 (() => {
   const photoDishes = [
+    { name: 'Veg Steamed Momos', price: 80, category: 'Steamed', vegetarian: true, description: 'Cabbage, carrot and spring onion, steamed.', src: 'assets/dishes/VEG-STEAM-MOMOS-80-.jpeg', alt: 'Vegetable steamed momos with red chutney and mayo dip' },
     { name: 'Chicken Steamed Momos', price: 90, category: 'Steamed', vegetarian: false, description: 'Juicy minced chicken with ginger and garlic, steamed.', src: 'assets/dishes/CHICKEN-STEAM-MOMOS-90-.jpeg', alt: 'Chicken steamed momos with red chutney and mayo dip' },
     { name: 'Chicken Fried Momos', price: 100, category: 'Fried', vegetarian: false, description: 'Crisp outside, juicy chicken inside.', src: 'assets/dishes/CHICKEN-FRY-MOMOS-100-.jpeg', alt: 'Chicken fried momos with red chutney and mayo dip' },
     { name: 'Chicken Kurkure Momos', aliases: ['Chicken Kukure Momos'], price: 140, category: 'Kurkure', vegetarian: false, description: 'Crunchy coated chicken momos, golden fried.', src: 'assets/dishes/CHICKEN-KURKURE-MOMOS-140-.jpeg', alt: 'Chicken kurkure momos with red chutney and mayo dip' },
