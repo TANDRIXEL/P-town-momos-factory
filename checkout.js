@@ -167,15 +167,22 @@
       renderCart();
       if (!availableItems.length) cartStatus.textContent = 'The menu is currently empty. Your saved basket is unchanged; please try again later.';
     } catch (_) {
-      menuReady = false;
-      cartStatus.textContent = 'We could not verify the menu. Your basket is still saved; try again or return to the menu later.';
-      updateAvailability();
-      const retry = document.createElement('button');
-      retry.className = 'checkout-retry';
-      retry.type = 'button';
-      retry.textContent = 'Try again';
-      retry.addEventListener('click', () => { retry.remove(); loadMenu(); });
-      cartStatus.append(' ', retry);
+      availableItems = window.PTownMenuCatalog.merge([]);
+      if (availableItems.length) {
+        menuReady = true;
+        renderCart();
+        cartStatus.textContent = 'Showing the full menu. We could not verify live availability right now.';
+      } else {
+        menuReady = false;
+        cartStatus.textContent = 'We could not verify the menu. Your basket is still saved; try again or return to the menu later.';
+        updateAvailability();
+        const retry = document.createElement('button');
+        retry.className = 'checkout-retry';
+        retry.type = 'button';
+        retry.textContent = 'Try again';
+        retry.addEventListener('click', () => { retry.remove(); loadMenu(); });
+        cartStatus.append(' ', retry);
+      }
     }
   }
 

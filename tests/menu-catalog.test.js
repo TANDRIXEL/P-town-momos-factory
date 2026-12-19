@@ -11,9 +11,11 @@ vm.runInNewContext(
 );
 const { merge } = sandbox.window.PTownMenuCatalog;
 
-test('merge returns no orderable dishes when Supabase is empty', () => {
-  assert.equal(merge([]).length, 0);
-  assert.equal(merge(undefined).length, 0);
+test('merge falls back to the local catalog when Supabase is empty', () => {
+  const items = merge([]);
+  assert.equal(items.length, 12);
+  assert.ok(items.every((item) => item.name && Number.isFinite(item.price) && item.photo?.src));
+  assert.equal(merge(undefined).length, 12);
 });
 
 test('merge enriches a Supabase row with a photo without changing its data', () => {
@@ -33,9 +35,11 @@ test('merge enriches a Supabase row with a photo without changing its data', () 
   assert.equal(item.photo.src, 'assets/dishes/CHICKEN-FRY-MOMOS-100-.jpeg');
 });
 
-test('merge matches catalog aliases and never appends unmatched dishes', () => {
+test('merge matches catalog aliases and appends missing local dishes', () => {
   const items = merge([{ id: 7, name: 'Schezwan Fried Momos', price: 130 }]);
 
-  assert.equal(items.length, 1);
   assert.equal(items[0].photo.src, 'assets/dishes/VEG-SZECHUAN-MOMOS-140-.jpeg');
+  assert.equal(items.length, 12);
+  assert.equal(items.filter((item) => item.name === 'Schezwan Fried Momos').length, 1);
+  assert.ok(items.some((item) => item.name === 'Chicken Kurkure Momos'));
 });

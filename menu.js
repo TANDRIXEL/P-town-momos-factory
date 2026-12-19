@@ -72,10 +72,20 @@ async function fetchMenu() {
     renderCart();
     $('#menu-grid').setAttribute('aria-busy', 'false');
   } catch (_) {
-    $('#menu-grid').replaceChildren();
-    $('#menu-grid').setAttribute('aria-busy', 'false');
-    $('#result-count').textContent = 'Menu could not be loaded';
-    errorPanel.hidden = false;
+    menuItems = window.PTownMenuCatalog.merge([]);
+    if (menuItems.length) {
+      errorPanel.hidden = true;
+      renderCategories();
+      renderMenu();
+      renderCart();
+      $('#menu-grid').setAttribute('aria-busy', 'false');
+      $('#result-count').textContent = `${menuItems.length} dishes (showing full menu)`;
+    } else {
+      $('#menu-grid').replaceChildren();
+      $('#menu-grid').setAttribute('aria-busy', 'false');
+      $('#result-count').textContent = 'Menu could not be loaded';
+      errorPanel.hidden = false;
+    }
   }
 }
 
